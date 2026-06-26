@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Gastos Mensuales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .salary-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .salary-section.hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin-left: 10px;
+        }
+
+        .expenses-list {
+            margin-top: 30px;
+        }
+
+        .expense-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .expense-info {
+            flex-grow: 1;
+        }
+
+        .expense-category {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+            color: white;
+        }
+
+        .cat-comida { background: #28a745; }
+        .cat-salud { background: #dc3545; }
+        .cat-hogar { background: #ffc107; color: #333; }
+        .cat-osio { background: #17a2b8; }
+
+        .expense-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            padding: 8px 15px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .analysis-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .analysis-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .current-salary {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Control de Gastos Mensuales</h1>
+            <p>Administra tu dinero de forma inteligente</p>
+        </div>
+
+        <div class="content">
+            <!-- Sección de ingreso de salario -->
+            <div class="salary-section" id="salarySection">
+                <h2>📊 Ingresa tu salario mensual</h2>
+                <div class="form-group">
+                    <label for="salary">Salario del mes ($):</label>
+                    <input type="number" id="salary" placeholder="Ej: 5000" min="0" step="0.01">
+                </div>
+                <button onclick="setSalary()">Guardar Salario</button>
+            </div>
+
+            <!-- Mostrar salario actual -->
+            <div class="current-salary hidden" id="currentSalary"></div>
+
+            <!-- Formulario de gastos -->
+            <div class="hidden" id="expenseForm">
+                <h2>🛒 Registrar Gasto</h2>
+                <div class="form-group">
+                    <label for="productName">Nombre del producto/gasto:</label>
+                    <input type="text" id="productName" placeholder="Ej: Compra del supermercado">
+                </div>
+                <div class="form-group">
+                    <label for="price">Precio ($):</label>
+                    <input type="number" id="price" placeholder="Ej: 150.50" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="category">Categoría:</label>
+                    <select id="category">
+                        <option value="">Selecciona una categoría</option>
+                        <option value="comida">🍔 Comida</option>
+                        <option value="salud">💊 Salud</option>
+                        <option value="hogar">🏠 Hogar</option>
+                        <option value="osio">🎮 Osio</option>
+                    </select>
+                </div>
+                <button onclick="addExpense()">➕ Agregar Gasto</button>
+                <button class="btn-secondary" onclick="showAnalysis()">📈 Ver Análisis</button>
+            </div>
+
+            <!-- Lista de gastos -->
+            <div class="expenses-list hidden" id="expensesList">
+                <h2>📝 Gastos Registrados</h2>
+                <div id="expensesContainer"></div>
+            </div>
+
+            <!-- Sección de análisis -->
+            <div class="analysis-section hidden" id="analysisSection">
+                <h2>📊 Análisis de Gastos</h2>
+                <div id="analysisContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let salary = 0;
+        let expenses = [];
+
+        function setSalary() {
+            const salaryInput = document.getElementById('salary');
+            const value = parseFloat(salaryInput.value);
+
+            if (isNaN(value) || value <= 0) {
+                alert('Por favor ingresa un salario válido');
+                return;
+            }
+
+            salary = value;
+            document.getElementById('salarySection').classList.add('hidden');
+            document.getElementById('expenseForm').classList.remove('hidden');
+            document.getElementById('currentSalary').classList.remove('hidden');
+            document.getElementById('currentSalary').innerHTML = `💵 Salario del mes: $${salary.toFixed(2)}`;
+        }
+
+        function addExpense() {
+            const productName = document.getElementById('productName').value.trim();
+            const price = parseFloat(document.getElementById('price').value);
+            const category = document.getElementById('category').value;
+
+            if (!productName) {
+                alert('Por favor ingresa el nombre del producto');
+                return;
+            }
+
+            if (isNaN(price) || price <= 0) {
+                alert('Por favor ingresa un precio válido');
+                return;
+            }
+
+            if (!category) {
+                alert('Por favor selecciona una categoría');
+                return;
+            }
+
+            const expense = {
+                id: Date.now(),
+                name: productName,
+                price: price,
+                category: category
+            };
+
+            expenses.push(expense);
+            
+            // Limpiar formulario
+            document.getElementById('productName').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('category').value = '';
+
+            // Mostrar lista y actualizar
+            document.getElementById('expensesList').classList.remove('hidden');
+            renderExpenses();
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(exp => exp.id !== id);
+            renderExpenses();
+            
+            if (expenses.length === 0) {
+                document.getElementById('expensesList').classList.add('hidden');
+            }
+        }
+
+        function renderExpenses() {
+            const container = document.getElementById('expensesContainer');
+            
+            if (expenses.length === 0) {
+                container.innerHTML = '<div class="empty-state">No hay gastos registrados</div>';
+                return;
+            }
+
+            container.innerHTML = expenses.map(expense => `
+                <div class="expense-item">
+                    <div class="expense-info">
+                        <span class="expense-category cat-${expense.category}">${getCategoryIcon(expense.category)} ${getCategoryName(expense.category)}</span>
+                        <div style="margin-top: 5px; font-weight: 600;">${expense.name}</div>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span class="expense-price">$${expense.price.toFixed(2)}</span>
+                        <button class="delete-btn" onclick="deleteExpense(${expense.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                comida: '🍔',
+                salud: '💊',
+                hogar: '🏠',
+                osio: '🎮'
+            };
+            return icons[category] || '';
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                comida: 'Comida',
+                salud: 'Salud',
+                hogar: 'Hogar',
+                osio: 'Osio'
+            };
+            return names[category] || category;
+        }
+
+        function showAnalysis() {
+            if (expenses.length === 0) {
+                alert('No hay gastos registrados para analizar');
+                return;
+            }
+
+            const categoryTotals = {
+                comida: 0,
+                salud: 0,
+                hogar: 0,
+                osio: 0
+            };
+
+            expenses.forEach(expense => {
+                categoryTotals[expense.category] += expense.price;
+            });
+
+            const totalExpenses = Object.values(categoryTotals).reduce((sum, val) => sum + val, 0);
+            const balance = salary - totalExpenses;
+
+            // Encontrar categoría con mayor gasto
+            let maxCategory = '';
+            let maxAmount = 0;
+            for (let cat in categoryTotals) {
+                if (categoryTotals[cat] > maxAmount) {
+                    maxAmount = categoryTotals[cat];
+                    maxCategory = cat;
+                }
+            }
+
+            const analysisContent = document.getElementById('analysisContent');
+            analysisContent.innerHTML = `
+                <div class="stat-row">
+                    <span class="stat-label">🍔 Comida:</span>
+                    <span class="stat-value">$${categoryTotals.comida.toFixed(2)}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">💊 Salud:</span>
+                    <span class="stat-value">$${categoryTotals.salud.toFixed(2)}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🏠 Hogar:</span>
+                    <span class="stat-value">$${categoryTotals.hogar.toFixed(2)}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🎮 Osio:</span>
+                    <span class="stat-value">$${categoryTotals.osio.toFixed(2)}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">💰 Total Gastado:</span>
+                    <span class="stat-value">$${totalExpenses.toFixed(2)}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">💵 Salario del Mes:</span>
+                    <span class="stat-value">$${salary.toFixed(2)}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">${balance >= 0 ? '✅' : '⚠️'} Balance:</span>
+                    <span class="stat-value" style="color: ${balance >= 0 ? '#28a745' : '#dc3545'}">$${balance.toFixed(2)}</span>
+                </div>
+
+                ${balance >= 0 ? 
+                    `<div class="alert alert-success">
+                        <strong>¡Excelente! 🎉</strong><br>
+                        Tu balance es positivo. Te quedan $${balance.toFixed(2)} de tu salario.
+                    </div>` :
+                    `<div class="alert alert-danger">
+                        <strong>¡Atención! ⚠️</strong><br>
+                        Has gastado $${Math.abs(balance).toFixed(2)} más de tu salario. Intenta reducir gastos.
+                    </div>`
+                }
+
+                <div class="alert ${balance >= 0 ? 'alert-success' : 'alert-danger'}">
+                    <strong>📊 Categoría con mayor gasto:</strong><br>
+                    ${getCategoryIcon(maxCategory)} ${getCategoryName(maxCategory)} - $${maxAmount.toFixed(2)}
+                </div>
+            `;
+
+            document.getElementById('analysisSection').classList.remove('hidden');
+            document.getElementById('analysisSection').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

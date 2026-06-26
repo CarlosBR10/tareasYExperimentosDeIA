@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glosario del Fútbol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-dark:   #012d0f;
+      --blue-main:   #024d1a;
+      --blue-mid:    #056b24;
+      --blue-light:  #0a9e36;
+      --gold:        #d3b924;
+      --gold-light:  #e8ffe8;
+      --gold-dark:   #c8e6c8;
+      --white:       #ffffff;
+      --text-soft:   rgba(255,255,255,0.82);
+      --sidebar-w:   72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--blue-dark);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Campo de fútbol como fondo ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        /* línea central */
+        linear-gradient(to right, transparent 49.9%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.04) 50.1%, transparent 50.1%),
+        /* círculo central */
+        radial-gradient(circle 120px at 50% 50%, transparent 117px, rgba(255,255,255,0.04) 119px, transparent 121px),
+        /* líneas de área */
+        linear-gradient(to bottom,
+          transparent 5%,
+          rgba(255,255,255,0.03) 5.1%, rgba(255,255,255,0.03) 5.4%, transparent 5.4%,
+          transparent 94.6%,
+          rgba(255,255,255,0.03) 94.7%, rgba(255,255,255,0.03) 95%, transparent 95%
+        ),
+        linear-gradient(135deg, #012d0f 0%, #024d1a 40%, #056b24 70%, #013d12 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── SIDEBAR ALFABÉTICO ── */
+    #sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #011a08 0%, #023310 60%, #011a08 100%);
+      border-right: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 0 20px;
+      z-index: 200;
+      overflow-y: auto;
+      scrollbar-width: none;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+    }
+    #sidebar::-webkit-scrollbar { display: none; }
+
+    .sidebar-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      margin: 3px 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: transparent;
+      outline: none;
+      transition: font-size 0.25s cubic-bezier(.34,1.56,.64,1),
+                  color 0.2s, border-color 0.2s,
+                  background 0.2s, box-shadow 0.2s,
+                  transform 0.25s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+    }
+    .sidebar-letter:hover {
+      font-size: 2.4rem;
+      color: #e8ffe8;
+      background: rgba(255,255,255,0.15);
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(255,255,255,0.4);
+      transform: scale(1.18);
+      z-index: 10;
+    }
+    .sidebar-letter.active {
+      color: #012d0f;
+      background: #ffffff;
+      border-color: #e8ffe8;
+    }
+
+    /* ── LAYOUT PRINCIPAL ── */
+    #main {
+      margin-left: var(--sidebar-w);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    #header {
+      position: relative;
+      padding: 48px 40px 36px;
+      background: linear-gradient(135deg, #011a08 0%, #024d1a 100%);
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+      text-align: center;
+    }
+    #header::after {
+      content: '⚽';
+      position: absolute;
+      right: -20px; top: -20px;
+      font-size: 160px;
+      opacity: 0.06;
+      animation: spinBall 30s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spinBall {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    #header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    #header p {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-soft);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── BARRA DE BÚSQUEDA ── */
+    #search-bar {
+      background: rgba(1,45,15,0.92);
+      backdrop-filter: blur(10px);
+      padding: 16px 40px;
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    #search-wrap {
+      max-width: 620px;
+      margin: 0 auto;
+      position: relative;
+    }
+    #search-wrap svg {
+      position: absolute;
+      left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      pointer-events: none;
+    }
+    #search-input {
+      width: 100%;
+      padding: 14px 18px 14px 50px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    #search-input:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 20px rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.11);
+    }
+    #search-input::placeholder { color: rgba(255,255,255,0.4); }
+
+    #search-count {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: rgba(200,255,200,0.85);
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+      min-height: 20px;
+    }
+
+    /* ── CONTENIDO ── */
+    #content {
+      padding: 40px 40px 80px;
+      max-width: 1100px;
+    }
+
+    /* ── SECCIÓN POR LETRA ── */
+    .letter-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 90px;
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-heading {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .letter-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 9vw, 7rem);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 60%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 12px rgba(245,200,0,0.3));
+    }
+    .letter-divider {
+      flex: 1;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+      border-radius: 2px;
+    }
+    .letter-count {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(245,200,0,0.6);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── GRID DE TÉRMINOS ── */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .term-card {
+      background: linear-gradient(135deg,
+        rgba(5,107,36,0.35) 0%,
+        rgba(2,77,26,0.25) 100%);
+      border: 1.5px solid rgba(245,200,0,0.18);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease,
+                  border-color 0.22s ease, background 0.22s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .term-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.22s;
+    }
+    .term-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(255,255,255,0.15),
+                  0 4px 12px rgba(0,0,0,0.4);
+      border-color: #ffffff;
+      background: linear-gradient(135deg,
+        rgba(5,107,36,0.55) 0%,
+        rgba(2,77,26,0.45) 100%);
+    }
+    .term-card:hover::before { opacity: 1; }
+
+    .term-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .term-def {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+    .term-card.highlight {
+      border-color: rgba(255,255,255,0.6);
+      background: linear-gradient(135deg,rgba(255,255,255,0.1) 0%,rgba(5,107,36,0.5) 100%);
+      box-shadow: 0 0 20px rgba(255,255,255,0.15);
+    }
+    .term-card.highlight .term-name { color: #e8ffe8; }
+
+    /* Resaltado en búsqueda */
+    mark {
+      background: rgba(255,255,255,0.25);
+      color: #e8ffe8;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* ── NO RESULTADOS ── */
+    #no-results {
+      display: none;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    #no-results .ball { font-size: 4rem; animation: bounce 1s ease infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-18px); }
+    }
+    #no-results p {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: rgba(245,200,0,0.7);
+      margin-top: 16px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── PELOTA DECORATIVA FLOTANTE ── */
+    .floating-ball {
+      position: fixed;
+      font-size: 2.2rem;
+      opacity: 0.08;
+      pointer-events: none;
+      animation: drift linear infinite;
+      z-index: 0;
+    }
+    @keyframes drift {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to   { transform: translateY(-120px) rotate(720deg); }
+    }
+
+    /* ── FOOTER ── */
+    #footer {
+      background: #011a08;
+      border-top: 3px solid #ffffff;
+      padding: 24px 40px;
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      color: rgba(200,255,200,0.75);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #012d0f; }
+    ::-webkit-scrollbar-thumb { background: #0a9e36; border-radius: 3px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      :root { --sidebar-w: 52px; }
+      #content { padding: 24px 16px 60px; }
+      #header  { padding: 32px 20px 24px; }
+      #search-bar { padding: 12px 16px; }
+      .sidebar-letter { font-size: 1.3rem; width: 36px; height: 36px; }
+      .terms-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Pelotas decorativas flotantes -->
+<div class="floating-ball" style="left:12%;animation-duration:18s;animation-delay:0s">⚽</div>
+<div class="floating-ball" style="left:35%;animation-duration:24s;animation-delay:5s">⚽</div>
+<div class="floating-ball" style="left:58%;animation-duration:21s;animation-delay:10s">⚽</div>
+<div class="floating-ball" style="left:80%;animation-duration:27s;animation-delay:3s">⚽</div>
+
+<!-- ── SIDEBAR ── -->
+<nav id="sidebar" aria-label="Índice alfabético"></nav>
+
+<!-- ── MAIN ── -->
+<div id="main">
+
+  <header id="header">
+    <h1>Glosario del Fútbol</h1>
+    <p>El diccionario definitivo del deporte rey</p>
+  </header>
+
+  <div id="search-bar">
+    <div id="search-wrap">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="search-input" type="text"
+        placeholder="Busca un término del fútbol…"
+        autocomplete="off" spellcheck="false"/>
+    </div>
+    <div id="search-count"></div>
+  </div>
+
+  <main id="content"></main>
+  <div id="no-results">
+    <div class="ball">⚽</div>
+    <p>Sin resultados… ¡Intenta otra jugada!</p>
+  </div>
+
+  <footer id="footer">⚽ Este hermoso juego tiene su propio lenguaje ⚽</footer>
+</div>
+
+<script>
+const GLOSARIO = {
+  A: [
+    { t:"Abanico",       d:"Movimiento de finta con el pie alrededor del balón para desorientar al rival." },
+    { t:"Alineación",    d:"Disposición táctica de los jugadores en el campo elegida por el entrenador." },
+    { t:"Amarilla",      d:"Tarjeta que el árbitro muestra como amonestación; dos amarillas equivalen a una roja." },
+    { t:"Área chica",    d:"Rectángulo de 5,5 m frente a cada portería donde se ejecutan los saques de puerta." },
+    { t:"Área grande",   d:"Rectángulo de 16,5 m donde el portero puede usar las manos y se marcan los penales." },
+    { t:"Árbitro",       d:"Oficial encargado de dirigir el partido y hacer cumplir el reglamento." },
+    { t:"Arquero",       d:"Portero o guardameta; único jugador que puede tocar el balón con las manos dentro del área." },
+    { t:"Asistencia",    d:"Pase decisivo que culmina directamente en gol del compañero." },
+    { t:"Ataque",        d:"Fase del juego en la que un equipo busca crear ocasiones y anotar goles." },
+    { t:"Autogol",       d:"Gol marcado involuntariamente en la propia portería." },
+    { t:"Avanzada",      d:"Posición adelantada de un jugador cerca de la portería rival." },
+  ],
+  B: [
+    { t:"Balón",         d:"Esfera reglamentaria con la que se juega; circunferencia entre 68 y 70 cm." },
+    { t:"Balón parado",  d:"Cualquier situación de juego detenido: tiro libre, córner, penalti o saque de banda." },
+    { t:"Banda",         d:"Franjas laterales del campo por donde suelen operar los extremos." },
+    { t:"Banquillo",     d:"Área reservada a suplentes y cuerpo técnico fuera del terreno de juego." },
+    { t:"Barrida",       d:"Entrada defensiva deslizándose por el suelo para arrebatar el balón." },
+    { t:"Bicicleta",     d:"Remate acrobático de chilena con el cuerpo en el aire y espalda al arco." },
+    { t:"Blocaje",       d:"Acción del portero de atrapar el balón con ambas manos firmemente." },
+    { t:"Bombazo",       d:"Disparo muy potente desde larga distancia." },
+    { t:"Bota de oro",   d:"Premio anual al máximo goleador de las ligas europeas." },
+    { t:"Pressing",      d:"Presión colectiva alta sobre el rival para recuperar el balón rápidamente." },
+  ],
+  C: [
+    { t:"Caño / Túnel",  d:"Jugada de habilidad que consiste en pasar el balón entre las piernas del adversario." },
+    { t:"Capitán",       d:"Jugador designado como líder del equipo, porta el brazalete y representa al plantel." },
+    { t:"Carrilero",     d:"Centrocampista que recorre el lateral de forma continua apoyando en defensa y ataque." },
+    { t:"Centrocampista",d:"Jugador que actúa en la zona media del campo, enlazando defensa y delantera." },
+    { t:"Chalaca",       d:"Variante latinoamericana del nombre para la chilena o bicicleta." },
+    { t:"Chilena",       d:"Remate de tijera o bicicleta: el jugador salta y golpea el balón hacia atrás sobre su cabeza." },
+    { t:"Clásico",       d:"Partido de gran rivalidad e historia entre dos equipos específicos." },
+    { t:"Contragolpe",   d:"Ataque veloz lanzado justo tras recuperar el balón, aprovechando el desorden rival." },
+    { t:"Control",       d:"Habilidad de dominar y amortiguar el balón con distintas partes del cuerpo." },
+    { t:"Copa del Mundo",d:"Torneo máximo organizado por la FIFA cada cuatro años entre selecciones nacionales." },
+    { t:"Córner",        d:"Saque de esquina concedido cuando el defensor toca por último el balón antes de salir por la línea de fondo." },
+    { t:"Cuerpo técnico",d:"Conjunto formado por el entrenador, sus asistentes, preparador físico y analistas." },
+  ],
+  D: [
+    { t:"Defensa",       d:"Línea de jugadores encargados de proteger la portería propia e impedir el gol rival." },
+    { t:"Delantero",     d:"Jugador ubicado en la zona de ataque con la misión principal de marcar goles." },
+    { t:"Derby",         d:"Enfrentamiento entre dos equipos de la misma ciudad o región, cargado de rivalidad." },
+    { t:"Diagonal",      d:"Movimiento en diagonal de un jugador para desequilibrar la línea defensiva rival." },
+    { t:"Doblaje",       d:"Acción de dos defensores cubriendo al mismo atacante simultáneamente." },
+    { t:"Doblete",       d:"Ganar dos títulos en la misma temporada o marcar dos goles en un mismo partido." },
+    { t:"Dribling",      d:"Acción de avanzar con el balón eludiendo a los rivales mediante regates y fintas." },
+  ],
+  E: [
+    { t:"Empate",        d:"Resultado en que ambos equipos terminan el partido con el mismo número de goles." },
+    { t:"Enganche",      d:"Mediocampista creativo que opera entre el medio y el ataque generando juego." },
+    { t:"Entrada",       d:"Acción defensiva para arrebatar el balón al rival, ya sea con el pie o deslizándose." },
+    { t:"Equipo",        d:"Conjunto de once jugadores (más suplentes) que compiten bajo la misma camiseta." },
+    { t:"Expulsión",     d:"Sanción que obliga a un jugador a abandonar el campo, normalmente con tarjeta roja." },
+    { t:"Extensión",     d:"Tiempo extra añadido por el árbitro al final de cada periodo." },
+    { t:"Extremo",       d:"Jugador atacante que opera por las bandas del campo." },
+  ],
+  F: [
+    { t:"Fair play",     d:"Juego limpio; respeto a las reglas, al rival y al espíritu del fútbol." },
+    { t:"Falta",         d:"Infracción al reglamento cometida por un jugador y sancionada por el árbitro." },
+    { t:"Fantasma",      d:"Coloquialmente, jugador que actúa detrás del delantero centro apoyando el ataque." },
+    { t:"FIFA",          d:"Federación Internacional de Fútbol Asociación; organismo rector del fútbol mundial." },
+    { t:"Finta",         d:"Amague o gesto engañoso para confundir al defensor antes de un regate o disparo." },
+    { t:"Formación",     d:"Distribución táctica del equipo expresada en números (ej.: 4-3-3, 4-4-2)." },
+    { t:"Fuera de juego",d:"Posición ilegal de un atacante: está más cerca de la portería rival que el balón y el penúltimo defensor en el momento del pase." },
+    { t:"Fútbol total",  d:"Sistema en el que los jugadores intercambian roles libremente, popularizado por el Ajax de los 70." },
+  ],
+  G: [
+    { t:"Gambeta",       d:"Regate corto y veloz con movimientos de cadera para eludir rivales, típico del fútbol sudamericano." },
+    { t:"Gol",           d:"Anotación que se produce cuando el balón cruza completamente la línea de meta entre los postes." },
+    { t:"Gol de oro",    d:"Gol marcado en la prórroga que decide el partido de inmediato (regla ya eliminada por FIFA)." },
+    { t:"Gol olímpico",  d:"Gol marcado directamente desde un saque de esquina sin que ningún jugador toque el balón." },
+    { t:"Goleada",       d:"Victoria por una diferencia amplia de goles." },
+    { t:"Guardameta",    d:"Sinónimo de portero o arquero." },
+  ],
+  H: [
+    { t:"Hat-trick",     d:"Tres goles marcados por el mismo jugador en un único partido." },
+    { t:"Hinchada",      d:"Afición o barra de seguidores que apoya al equipo desde la tribuna." },
+    { t:"Holding",       d:"Sujeción o agarre ilegal a un rival sancionada con falta o penalti." },
+  ],
+  I: [
+    { t:"Infracciones",  d:"Todas las acciones contrarias al reglamento del juego (faltas, manos, fuera de juego…)." },
+    { t:"Inicio",        d:"Patada inicial con la que comienza cada tiempo o se reanuda el juego tras un gol." },
+    { t:"Interepción",   d:"Acción de cortar o desviar un pase del equipo contrario." },
+  ],
+  J: [
+    { t:"Jugada a balón parado", d:"Cualquier situación ensayada desde una posición estática (tiro libre, córner, penalti)." },
+    { t:"Juego aéreo",   d:"Disputas y remates efectuados con la cabeza mientras el balón está en el aire." },
+    { t:"Jornada",       d:"Cada una de las fechas o rondas en las que se organizan los partidos de una liga." },
+  ],
+  K: [
+    { t:"Karate kid",    d:"Jugada de puntapié elevado y peligroso sancionada con tarjeta amarilla o roja." },
+    { t:"Keeper",        d:"Término inglés para designar al portero (goalkeeper)." },
+  ],
+  L: [
+    { t:"Lateral",       d:"Defensor que juega por los flancos, con responsabilidades defensivas y ofensivas." },
+    { t:"Libre directo", d:"Tiro libre desde el que se puede marcar gol directamente sin que otro jugador toque el balón." },
+    { t:"Libre indirecto",d:"Tiro libre en el que otro jugador debe tocar el balón antes de que pueda entrar en portería." },
+    { t:"Liga",          d:"Competición en la que todos los equipos se enfrentan entre sí en formato de liguilla." },
+    { t:"Línea de fondo",d:"Límite horizontal del campo detrás de cada portería." },
+    { t:"Línea de media", d:"Línea central que divide el campo en dos mitades iguales." },
+    { t:"Línea de offside",d:"Línea imaginaria marcada por el penúltimo defensor que delimita el fuera de juego." },
+  ],
+  M: [
+    { t:"Mano",          d:"Infracción cuando un jugador (excepto el portero dentro del área) toca el balón con la mano o el brazo." },
+    { t:"Marca al hombre",d:"Sistema defensivo en el que cada defensor sigue a un atacante específico." },
+    { t:"Mediocampista", d:"Jugador que opera en la zona central del campo conectando defensa y delantera." },
+    { t:"Media vuelta",  d:"Acción de girarse 180° con el balón para cambiar la dirección del juego." },
+    { t:"Melena",        d:"Jugada en la que un jugador cabecea el balón hacia atrás a su portero." },
+    { t:"Mundial",       d:"Copa del Mundo FIFA; máxima competición entre selecciones nacionales." },
+  ],
+  N: [
+    { t:"Nutmeg",        d:"Término inglés para el caño o túnel." },
+    { t:"Número 9",      d:"Dorsal y referencia al delantero centro clásico, máximo goleador del equipo." },
+    { t:"Número 10",     d:"Dorsal asociado al mediocampista creativo o enganche, cerebro del equipo." },
+  ],
+  O: [
+    { t:"Offside",       d:"Término inglés para el fuera de juego o fuera de lugar." },
+    { t:"Overload",      d:"Superioridad numérica creada intencionalmente en una zona del campo." },
+  ],
+  P: [
+    { t:"Pared",         d:"Combinación de dos toques rápidos entre dos jugadores para superar a un rival." },
+    { t:"Pase",          d:"Acción de enviar el balón a un compañero de equipo." },
+    { t:"Pase en profundidad", d:"Pase largo proyectado hacia el espacio a la espalda de la defensa rival." },
+    { t:"Penalty / Penalti", d:"Tiro ejecutado desde el punto de penal (11 m), otorgado por falta dentro del área." },
+    { t:"Pelota dividida",d:"Balón disputado por dos o más jugadores rivales al mismo tiempo." },
+    { t:"Pivote",        d:"Mediocampista defensivo situado delante de la defensa para cortar el juego rival." },
+    { t:"Portería",      d:"Marco compuesto por dos postes y un travesaño donde se debe introducir el balón." },
+    { t:"Portero",       d:"Guardameta; único jugador autorizado a usar las manos dentro del área propia." },
+    { t:"Posesión",      d:"Control del balón por parte de un equipo, expresado habitualmente en porcentaje." },
+    { t:"Pressing alto", d:"Presión ejercida en campo rival para recuperar el balón lejos de la portería propia." },
+    { t:"Prórroga",      d:"Tiempo adicional (dos períodos de 15 min) que se juega cuando el partido termina igualado." },
+  ],
+  R: [
+    { t:"Reanudación",   d:"Momento en que el balón vuelve al juego tras una pausa o infracción." },
+    { t:"Rebote",        d:"Balón que sale despedido tras impactar en portero, postes o jugadores." },
+    { t:"Rechace",       d:"Despeje del portero o de un defensor alejando el balón del área." },
+    { t:"Regate",        d:"Maniobra de habilidad para sortear a un rival sin perder el control del balón." },
+    { t:"Roja",          d:"Tarjeta que expulsa inmediatamente al jugador del partido y le impide continuar." },
+    { t:"Rol táctico",   d:"Función específica asignada a cada jugador dentro del sistema del equipo." },
+    { t:"Rotación",      d:"Cambio de jugadores entre partidos para mantener el rendimiento del plantel." },
+  ],
+  S: [
+    { t:"Saque de banda",d:"Reposición del balón con las manos desde la línea lateral cuando sale por ella." },
+    { t:"Saque de esquina", d:"Saque de córner; reposición desde la banderola de la esquina." },
+    { t:"Saque de puerta",d:"Reposición del balón desde el área chica cuando sale por la línea de fondo tocado por el atacante." },
+    { t:"Sombrero",      d:"Jugada en la que se eleva el balón por encima de la cabeza del rival para superarlo." },
+    { t:"Sprint",        d:"Carrera a máxima velocidad durante un momento clave del partido." },
+    { t:"Sustitución",   d:"Cambio de un jugador en cancha por uno del banquillo; cada equipo dispone de hasta 5." },
+  ],
+  T: [
+    { t:"Tackle",        d:"Entrada o barrida para despojar del balón al rival." },
+    { t:"Tiempo extra",  d:"Véase Prórroga." },
+    { t:"Tiki-taka",     d:"Estilo de juego basado en posesión alta y pases cortos rápidos, popularizado por España y el FC Barcelona." },
+    { t:"Tiro libre",    d:"Golpeo sin obstáculos concedido tras una falta fuera del área; puede ser directo o indirecto." },
+    { t:"Tiro de esquina",d:"Véase Saque de esquina o córner." },
+    { t:"Travesaño",     d:"Barra horizontal superior de la portería." },
+    { t:"Triplete",      d:"Logro de ganar tres títulos en la misma temporada." },
+    { t:"Túnel",         d:"Sinónimo de caño; pasar el balón entre las piernas del rival." },
+  ],
+  U: [
+    { t:"UEFA",          d:"Unión de Asociaciones Europeas de Fútbol; organismo rector del fútbol en Europa." },
+    { t:"Ultra",         d:"Aficionado de alto fervor, generalmente miembro de una barra organizada." },
+  ],
+  V: [
+    { t:"VAR",           d:"Video Assistant Referee; sistema de videoarbitraje para revisar decisiones clave del árbitro." },
+    { t:"Volea",         d:"Golpeo del balón cuando está en el aire antes de que bote en el suelo." },
+    { t:"Ventaja",       d:"Norma que permite al árbitro dejar seguir el juego aunque haya falta si el equipo perjudicado tiene ventaja." },
+    { t:"Vestuario",     d:"Sala donde los jugadores se preparan, descansan y reciben indicaciones tácticas del cuerpo técnico." },
+  ],
+  W: [
+    { t:"Winger",        d:"Término inglés para el extremo o jugador de banda." },
+    { t:"Wall pass",     d:"Pase de pared en inglés." },
+  ],
+  Y: [
+    { t:"Yellow card",   d:"Tarjeta amarilla en inglés; amonestación al jugador." },
+    { t:"Youth",         d:"Término inglés para las divisiones juveniles o cantera de un club." },
+  ],
+  Z: [
+    { t:"Zaguero",       d:"Defensor central, especialmente en el fútbol latinoamericano." },
+    { t:"Zona",          d:"Sistema defensivo en el que cada jugador protege un sector del campo en lugar de seguir a un rival específico." },
+    { t:"Zona mixta",    d:"Área del estadio donde jugadores y periodistas pueden interactuar tras el partido." },
+  ],
+};
+
+// ── Construir sidebar ──
+const sidebar  = document.getElementById('sidebar');
+const content  = document.getElementById('content');
+const noResult = document.getElementById('no-results');
+const searchIn = document.getElementById('search-input');
+const countDiv = document.getElementById('search-count');
+
+const letters = Object.keys(GLOSARIO);
+
+letters.forEach(lt => {
+  const btn = document.createElement('button');
+  btn.className = 'sidebar-letter';
+  btn.textContent = lt;
+  btn.title = `Ir a letra ${lt}`;
+  btn.setAttribute('aria-label', `Ir a letra ${lt}`);
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(`sec-${lt}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  sidebar.appendChild(btn);
+});
+
+// ── Renderizar todo el glosario ──
+function renderGlosario(data, query = '') {
+  content.innerHTML = '';
+  let totalVisible = 0;
+  const rx = query ? new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi') : null;
+
+  const visibleLetters = Object.keys(data);
+  const hidden = letters.filter(l => !visibleLetters.includes(l));
+
+  // Update sidebar active states
+  document.querySelectorAll('.sidebar-letter').forEach(el => {
+    const l = el.textContent.trim();
+    el.classList.toggle('active', visibleLetters.includes(l) && !!query);
+  });
+
+  if (visibleLetters.length === 0) {
+    noResult.style.display = 'block';
+    content.style.display  = 'none';
+    countDiv.textContent   = '';
+    return;
+  }
+  noResult.style.display = 'none';
+  content.style.display  = 'block';
+
+  visibleLetters.forEach((lt, li) => {
+    const terms = data[lt];
+    totalVisible += terms.length;
+
+    const section = document.createElement('div');
+    section.className = 'letter-section';
+    section.id = `sec-${lt}`;
+    section.style.animationDelay = `${li * 0.04}s`;
+
+    const heading = document.createElement('div');
+    heading.className = 'letter-heading';
+    heading.innerHTML = `
+      <div class="letter-big">${lt}</div>
+      <div class="letter-divider"></div>
+      <div class="letter-count">${terms.length} término${terms.length !== 1 ? 's' : ''}</div>`;
+
+    const grid = document.createElement('div');
+    grid.className = 'terms-grid';
+
+    terms.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'term-card' + (query ? ' highlight' : '');
+
+      const hl = txt => rx ? txt.replace(rx, '<mark>$1</mark>') : txt;
+
+      card.innerHTML = `
+        <div class="term-name">${hl(item.t)}</div>
+        <div class="term-def">${hl(item.d)}</div>`;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(heading);
+    section.appendChild(grid);
+    content.appendChild(section);
+  });
+
+  countDiv.textContent = query
+    ? `${totalVisible} término${totalVisible !== 1 ? 's' : ''} encontrado${totalVisible !== 1 ? 's' : ''}`
+    : '';
+}
+
+// ── Búsqueda ──
+function filterGlosario(query) {
+  if (!query.trim()) return renderGlosario(GLOSARIO);
+  const q = query.trim().toLowerCase();
+  const result = {};
+  letters.forEach(lt => {
+    const matches = GLOSARIO[lt].filter(
+      item => item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q)
+    );
+    if (matches.length) result[lt] = matches;
+  });
+  renderGlosario(result, query.trim());
+}
+
+searchIn.addEventListener('input', e => filterGlosario(e.target.value));
+
+// ── Resaltar letra activa en scroll ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const lt = entry.target.id.replace('sec-', '');
+      document.querySelectorAll('.sidebar-letter').forEach(el => {
+        el.classList.toggle('active', el.textContent.trim() === lt && !searchIn.value);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+function observeSections() {
+  document.querySelectorAll('.letter-section').forEach(s => observer.observe(s));
+}
+
+// Render inicial
+renderGlosario(GLOSARIO);
+observeSections();
+</script>
+</body>
+</html>

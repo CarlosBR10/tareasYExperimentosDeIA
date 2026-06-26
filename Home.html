@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Estratégico SuperFrutos ACCC - Portal de Inteligencia</title>
+    
+    <!-- Fuentes: Syne (estilo AQUINO) y DM Sans para lectura -->
+    <!--link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"-->
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Aquino';
+            src: url('../Documents/Fuente\ Aquino/Aquino.woff2') format('woff2'),
+            url('../Documents/Fuente\ Aquino/Aquino.woff') format('woff');
+            font-weight: 800;
+            font-style: normal;
+        }
+        /* --- IDENTIDAD VISUAL --- */
+        :root {
+            --color-forest: #113c36;
+            --color-earth: #c98241;
+            --color-cream: #fee9d8;
+            --color-tan: #e8ceba;
+            --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- ESTILO TIPOGRÁFICO AQUINO (BLOCKY) --- */
+        .aquino-bold {
+            font-family: 'Aquino', sans-serif;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.8;
+            color: var(--color-forest);
+        }
+
+        body {
+            font-family: 'Aquino', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-forest);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .nav-wrapper {
+            background: var(--color-forest);
+            width: 100%;
+        }
+
+        /* Fondo con textura orgánica sutil */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 40c0-11.046-8.954-20-20-20S0 28.954 0 40s8.954 20 20 20 20-8.954 20-20z' fill='%23113c36' fill-opacity='0.015'/%3E%3C/svg%3E");
+        }
+
+        /* --- MENÚ DE SELECCIÓN (Botones) --- */
+        .nav-btn {
+            font-family: 'Syne', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 18px 12px;
+            border-radius: 0;
+            background: var(--color-forest);
+            border: none;
+            border-right: 1px solid rgba(255,255,255,0.15);
+            transition: var(--transition);
+            color: rgba(255,255,255,0.75);
+            flex: 1;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-btn:last-child {
+            border-right: none;
+        }
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+        }
+        .nav-btn.active {
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+
+        /* Tarjetas de Módulos - Ajuste de Contención de Títulos */
+        .hub-card {
+            background: white;
+            border-radius: 32px;
+            padding: 35px 20px;
+            border: 1px solid rgba(17, 60, 54, 0.08);
+            transition: var(--transition);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(17, 60, 54, 0.03);
+            overflow: hidden;
+        }
+        .hub-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-earth);
+            box-shadow: 0 30px 60px rgba(17, 60, 54, 0.08);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--color-cream);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--color-forest);
+            transition: var(--transition);
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--color-forest);
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+            width: 100%;
+            text-align: center;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .card-body {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        footer {
+            background: #0a211e;
+            color: var(--color-tan);
+            padding: 60px 0 30px 0;
+            margin-top: auto;
+            border-top: 8px solid var(--color-earth);
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+
+    <!-- --- CABECERA --- -->
+    <header class="bg-white border-b border-tan shadow-sm relative">
+        <!-- Bloque de Título (Identidad) -->
+        <div class="py-16 px-6 text-center border-b border-slate-50 bg-[#113c36]">
+            <div class="max-w-6xl mx-auto">
+                <div class="inline-block">
+                    <h1 class="aquino-bold text-6xl md:text-8xl mb-2 text-[#fee9d8]">
+                        SUPER FRUTOS
+                    </h1>
+                    <h2 class="aquino-bold text-2xl md:text-3xl text-amber-800 tracking-[0.1em]">
+                        DEL BOSQUE COLOMBIANO
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque de Menú de Selección (Navegación) -->
+        <div class="nav-wrapper">
+            <div class="max-w-7xl mx-auto">
+                <nav class="flex w-full">
+                    <button class="nav-btn">Home</button>
+                    <button class="nav-btn">Inteligencia de Marketing</button>
+                    <button class="nav-btn">Estrategia de Posicionamiento</button>
+                    <button class="nav-btn">Vigilancia Tecnológica</button>
+                    <button class="nav-btn">Documentos</button>
+                    <button class="nav-btn">Directorio Comercial</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- BODY: CUADROS VERTICALES (LADO A LADO) --- -->
+    <main class="py-20 px-6 flex-grow">
+        <div class="max-w-[1400px] mx-auto">
+            <!-- Grid de 5 columnas alineadas horizontalmente -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 items-stretch">
+                
+                <!-- Tarjeta 1 -->
+                <div class="flex justify-center">
+                    <div class="hub-card">
+                        <div class="icon-box"><i data-lucide="bar-chart-big" class="w-7 h-7"></i></div>
+                        <h3 class="card-title">Inteligencia de Marketing</h3>
+                        <p class="card-body">Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="flex justify-center">
+                    <div class="hub-card">
+                        <div class="icon-box"><i data-lucide="compass" class="w-7 h-7"></i></div>
+                        <h3 class="card-title">Estrategia de Posicionamiento</h3>
+                        <p class="card-body">Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="flex justify-center">
+                    <div class="hub-card">
+                        <div class="icon-box"><i data-lucide="microscope" class="w-7 h-7"></i></div>
+                        <h3 class="card-title">Vigilancia Tecnológica</h3>
+                        <p class="card-body">Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="flex justify-center">
+                    <div class="hub-card">
+                        <div class="icon-box"><i data-lucide="files" class="w-7 h-7"></i></div>
+                        <h3 class="card-title">Documentos Especializados</h3>
+                        <p class="card-body">Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="flex justify-center">
+                    <div class="hub-card">
+                        <div class="icon-box"><i data-lucide="store" class="w-7 h-7"></i></div>
+                        <h3 class="card-title">Directorio Comercial</h3>
+                        <p class="card-body">Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer>
+        <div class="max-w-7xl mx-auto px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center pb-12 border-b border-white/10">
+                <div class="text-center md:text-left space-y-2">
+                    <h4 class="aquino-bold text-white text-lg">SuperFrutos ACCC</h4>
+                    <p class="text-[9px] uppercase font-bold tracking-[0.2em] opacity-50">Bioeconomía & Territorio</p>
+                </div>
+                
+                <div class="flex justify-center gap-8">
+                    <a href="#" class="opacity-50 hover:opacity-100 transition-opacity"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="opacity-50 hover:opacity-100 transition-opacity"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="opacity-50 hover:opacity-100 transition-opacity"><i data-lucide="globe"></i></a>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <p class="text-[10px] uppercase font-bold italic opacity-30 leading-relaxed">
+                        Iniciativa estratégica para el fortalecimiento de las cadenas de valor de frutos amazónicos y del caribe.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pt-8 text-center">
+                <p class="text-[9px] uppercase tracking-[0.5em] opacity-20">© 2025 Innovanálisis • Swisscontact • ICTA UNAL</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
